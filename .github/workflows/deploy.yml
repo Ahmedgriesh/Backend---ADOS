@@ -40,7 +40,19 @@ jobs:
           install -m 700 -d ~/.ssh
           printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/ados_deploy
           chmod 600 ~/.ssh/ados_deploy
-          ssh-keyscan -H "$VPS_HOST" >> ~/.ssh/known_hosts
+          # The VPS sometimes does not answer at once: up to 5 tries, 20s each
+          for attempt in 1 2 3 4 5; do
+            if ssh-keyscan -T 20 -H "$VPS_HOST" > ~/.ssh/vps_host_keys && grep -qv '^#' ~/.ssh/vps_host_keys; then
+              break
+            fi
+            if [ "$attempt" -eq 5 ]; then
+              echo "::error::The VPS did not answer ssh-keyscan after $attempt attempts"
+              exit 1
+            fi
+            echo "No answer from the VPS (attempt $attempt of 5), retrying in 10s"
+            sleep 10
+          done
+          cat ~/.ssh/vps_host_keys >> ~/.ssh/known_hosts
 
       - name: Deploy application
         env:
