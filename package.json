@@ -5,13 +5,13 @@
   "keywords": [
     "ADOS"
   ],
-  "homepage": "https://github.com/american-dream-system/Backend---ADOS",
+  "homepage": "https://github.com/Ahmedgriesh/Backend---ADOS",
   "bugs": {
-    "url": "https://github.com/american-dream-system/Backend---ADOS/issues"
+    "url": "https://github.com/Ahmedgriesh/Backend---ADOS/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/american-dream-system/Backend---ADOS.git"
+    "url": "git+https://github.com/Ahmedgriesh/Backend---ADOS.git"
   },
   "license": "ISC",
   "author": "ahmedheshamahah8@gmail.com",
